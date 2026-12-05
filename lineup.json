@@ -5,45 +5,51 @@
   "thanksMessage": "Thank you for visiting!",
   "performers": [
     {
-      "name": "YaBoiScar",
-      "genre": "???",
-      "start": 1795291200,
+      "name": "BabyBace",
+      "genre": "Bass House",
+      "start": 1796500800,
       "durationMinutes": 60
     },
     {
-      "name": "LoRd_Z",
-      "genre": "???",
-      "start": 1795294800,
+      "name": "Lama",
+      "genre": "Schranz / Hard Techno",
+      "start": 1796504400,
       "durationMinutes": 60
     },
     {
-      "name": "Kari Kohaku",
-      "genre": "Hard Techno / Industrial",
-      "start": 1795298400,
+      "name": "Tigrox",
+      "genre": "Emotional Hardstyle",
+      "start": 1796508000,
+      "durationMinutes": 60
+    },
+    {
+      "name": "Vascare",
+      "genre": "Happy Hardcore",
+      "start": 1796511600,
       "durationMinutes": 60
     },
     {
       "name": "Paris01",
       "genre": "Schranz",
-      "start": 1795302000,
+      "start": 1796515200,
       "durationMinutes": 60
     },
     {
-      "name": "Loprov B2B Kazuki",
-      "genre": "Genre-Fluid",
-      "start": 1795305600,
+      "name": "Ira",
+      "genre": "Multigenre",
+      "start": 1796518800,
       "durationMinutes": 60
     },
     {
-      "name": "Traumlewis",
-      "genre": "Schranz",
-      "start": 1795309200,
+      "name": "LoRd_Z",
+      "genre": "Hard Techno",
+      "start": 1796522400,
       "durationMinutes": 60
     },
     {
       "name": "Open Decks",
       "genre": "",
-      "start": 1795312800,
+      "start": 1796526000,
       "durationMinutes": 60
     }
   ]
