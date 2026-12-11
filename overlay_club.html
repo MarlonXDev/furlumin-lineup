@@ -9,8 +9,8 @@
 :root { --text: #f4efe2; --panel: rgba(20, 22, 19, 0.92); --accent: #c9a6ff; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 100vw; height: 100vh; overflow: hidden; background: transparent; }
-#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; font-family: "Saira", "Bahnschrift", "Segoe UI", sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; }
-#box { position: absolute; right: 56px; bottom: 56px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; transition: opacity 0.6s; }
+#stage { position: absolute; inset: 0; font-family: "Saira", "Bahnschrift", "Segoe UI", sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; }
+#box { position: absolute; right: 22px; bottom: 22px; max-width: 556px; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; transition: opacity 0.6s; }
 .tag { position: relative; background: var(--panel); padding: 8px 20px 9px; font-weight: 600; white-space: nowrap; border-left: 3px solid var(--accent); box-shadow: 0 0 14px rgba(201, 166, 255, 0.35), 0 0 34px rgba(201, 166, 255, 0.12); }
 .tag::before, .tag::after { content: ""; position: absolute; width: 22px; height: 22px; border-color: #fff; border-style: solid; filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.7)); }
 .tag::before { top: -7px; right: -7px; border-width: 4px 4px 0 0; }
@@ -46,8 +46,6 @@ html, body { width: 100vw; height: 100vh; overflow: hidden; background: transpar
   var T = { en: { next: "Up next" }, de: { next: "Gleich" } }[LANG];
   var $ = function (id) { return document.getElementById(id); };
   var stage = $("stage");
-  function fit() { stage.style.transform = "scale(" + Math.min(innerWidth / 1920, innerHeight / 1080) + ")"; }
-  addEventListener("resize", fit); fit();
   function now() { return FIXED_NOW !== null ? FIXED_NOW + Math.floor((Date.now() - START) / 1000) : Math.floor(Date.now() / 1000); }
   function clean(s, n) { return String(s == null ? "" : s).replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, n); }
   function text(id, s) { if ($(id).textContent !== s) $(id).textContent = s; }
@@ -80,6 +78,10 @@ html, body { width: 100vw; height: 100vh; overflow: hidden; background: transpar
     text("name", p.name);
     text("genre", p.genre);
     $("genre").classList.toggle("hidden", !p.genre);
+    [["name", 34], ["genre", 26]].forEach(function (f) {
+      var el = $(f[0]), size = f[1]; el.style.fontSize = "";
+      while (el.offsetWidth > 556 && size > 14) { size -= 2; el.style.fontSize = size + "px"; }
+    });
     if (p.logo) { if ($("logo").getAttribute("src") !== p.logo) $("logo").src = p.logo; $("logoTag").classList.remove("hidden"); }
     else $("logoTag").classList.add("hidden");
   }
