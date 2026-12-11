@@ -10,16 +10,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 100vw; height: 100vh; overflow: hidden; background: transparent; }
 #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; font-family: "Saira", "Bahnschrift", "Segoe UI", sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; }
-#stage.bg {
-  background-color: #070906;
-  background-image:
-    radial-gradient(ellipse 80% 70% at 50% 50%, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.6) 100%),
-    linear-gradient(rgba(232, 145, 58, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(232, 145, 58, 0.06) 1px, transparent 1px),
-    linear-gradient(rgba(232, 145, 58, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(232, 145, 58, 0.025) 1px, transparent 1px);
-  background-size: 100% 100%, 160px 160px, 160px 160px, 40px 40px, 40px 40px;
-}
+#stage.bg { background: radial-gradient(ellipse 85% 80% at 50% 50%, #0f110e 0%, #080907 70%, #040504 100%); }
 .frame { position: absolute; }
 .frame::before, .frame::after { content: ""; position: absolute; width: 44px; height: 44px; border-color: #fff; border-style: solid; }
 .frame::before { top: 0; right: 0; border-width: 3px 3px 0 0; }
