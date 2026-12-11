@@ -14,9 +14,17 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: transparent; overflow: hidden; }
 body {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+#stage {
+  position: absolute;
+  left: 0;
+  top: 0;
   width: 1920px;
   height: 1080px;
-  position: relative;
+  transform-origin: 0 0;
   color: var(--text);
   font-family: "Bahnschrift", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
@@ -73,6 +81,7 @@ body {
 </head>
 <body>
 
+<div id="stage">
 <div id="bar" class="hidden">
   <span class="day" id="b-day"></span>
   <span class="sep"></span>
@@ -96,6 +105,7 @@ body {
   <div id="s-list"></div>
   <div class="msg hidden" id="s-msg"></div>
 </div>
+</div>
 
 <script>
 (function () {
@@ -111,17 +121,23 @@ body {
 
   var T = {
     de: { title: "Line-up", day: "Tag {0}", now: "Jetzt", next: "Danach", first: "Gleich", left: "noch {0}", in: "in {0}", openEnd: "Open End",
-          soon: "Line-up folgt", thanks: "Danke fürs Zuschauen", min: "{0} Min.", h: "{0} Std.", hm: "{0} Std. {1} Min.", dh: "{0} T. {1} Std.",
+          soon: "Line-up folgt", thanks: "Danke fürs Zuschauen", error: "Line-up nicht erreichbar", min: "{0} Min.", h: "{0} Std.", hm: "{0} Std. {1} Min.", dh: "{0} T. {1} Std.",
           wd: ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"] },
     en: { title: "Line-up", day: "Day {0}", now: "Now", next: "Next", first: "Up next", left: "{0} left", in: "in {0}", openEnd: "Open End",
-          soon: "Line-up coming soon", thanks: "Thanks for watching", min: "{0} min", h: "{0} h", hm: "{0} h {1} min", dh: "{0} d {1} h",
+          soon: "Line-up coming soon", thanks: "Thanks for watching", error: "Line-up not reachable", min: "{0} min", h: "{0} h", hm: "{0} h {1} min", dh: "{0} d {1} h",
           wd: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] }
   }[LANG];
 
-  var data = null;
+  var data = null, failed = false;
   var $ = function (id) { return document.getElementById(id); };
   var root = $(LAYOUT);
   if (SCALE !== 1) root.style.transform = "scale(" + SCALE + ")";
+  function fit() {
+    var k = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    $("stage").style.transform = "scale(" + k + ")";
+  }
+  window.addEventListener("resize", fit);
+  fit();
 
   function nowSec() { return FIXED_NOW !== null ? FIXED_NOW + Math.floor((Date.now() - START) / 1000) : Math.floor(Date.now() / 1000); }
   var fmtTime = new Intl.DateTimeFormat(LANG === "de" ? "de-DE" : "en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hour12: false });
@@ -169,12 +185,12 @@ body {
   function load() {
     fetch(SRC + (SRC.indexOf("?") >= 0 ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (j) { data = parse(j); render(); })
-      .catch(function () { render(); });
+      .then(function (j) { data = parse(j); failed = false; render(); })
+      .catch(function () { failed = true; render(); });
   }
 
   function state(now) {
-    if (!data) return { kind: "wait" };
+    if (!data) return { kind: failed ? "error" : "wait" };
     if (!data.sets.length) return { kind: "soon" };
     if (now >= data.sets[data.sets.length - 1].end) return { kind: "over" };
     var live = null, next = null;
@@ -203,7 +219,7 @@ body {
     if (!run) {
       text("b-day", T.title);
       text("b-label", "");
-      text("b-name", st.kind === "soon" ? T.soon : T.thanks);
+      text("b-name", st.kind === "soon" ? T.soon : (st.kind === "error" ? T.error : T.thanks));
       $("b-line").style.width = "0";
       return;
     }
@@ -226,7 +242,7 @@ body {
     text("s-title", T.title);
     var run = st.kind === "run";
     show("s-list", run); show("s-msg", !run);
-    if (!run) { text("s-day", ""); text("s-msg", st.kind === "soon" ? T.soon : T.thanks); return; }
+    if (!run) { text("s-day", ""); text("s-msg", st.kind === "soon" ? T.soon : (st.kind === "error" ? T.error : T.thanks)); return; }
     text("s-day", T.day.replace("{0}", st.day + 1) + " · " + dateLabel(data.days[st.day][0].start));
     var key = st.day + "|" + Math.floor(now / 60);
     if (key === lastKey) return;
