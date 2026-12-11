@@ -1,7 +1,118 @@
 {
   "title": "DJ SCHEDULE",
   "worldName": "Furlumin Jungle",
-  "tagline": "DANCE TOGETHER",
+  "tagline": "TEST LINE-UP – NUR ZUM AUSPROBIEREN",
   "thanksMessage": "Thank you for being part of this big event!",
-  "performers": []
+  "performers": [
+    {
+      "name": "Banana Bass",
+      "genre": "Banana House",
+      "start": 1796965200,
+      "durationMinutes": 60
+    },
+    {
+      "name": "Lord Quack",
+      "genre": "Hard Ententechno",
+      "start": 1796968800,
+      "durationMinutes": 60
+    },
+    {
+      "name": "DJ Faultier",
+      "genre": "Slow Motion Trance",
+      "start": 1796972400,
+      "durationMinutes": 60
+    },
+    {
+      "name": "MC Kokosnuss",
+      "genre": "Coco Bounce",
+      "start": 1796976000,
+      "durationMinutes": 60
+    },
+    {
+      "name": "Tukan Turbo",
+      "genre": "Speedcore mit Schnabel",
+      "start": 1796979600,
+      "durationMinutes": 60
+    },
+    {
+      "name": "Lianen-Larry",
+      "genre": "Swing Techno",
+      "start": 1796983200,
+      "durationMinutes": 60
+    },
+    {
+      "name": "Captain Mango",
+      "genre": "Tropical Hardstyle",
+      "start": 1796986800,
+      "durationMinutes": 60
+    },
+    {
+      "name": "Brüllaffe Bernd",
+      "genre": "Schranz aus dem Baum",
+      "start": 1796990400,
+      "durationMinutes": 60
+    },
+    {
+      "name": "Open Decks",
+      "genre": "Jeder darf mal",
+      "start": 1796994000,
+      "durationMinutes": 60,
+      "openEnd": true
+    },
+    {
+      "name": "Gecko Groove",
+      "genre": "Wall Climbing House",
+      "start": 1797051600,
+      "durationMinutes": 60
+    },
+    {
+      "name": "Papagei Paul",
+      "genre": "Repeat Repeat Repeat",
+      "start": 1797055200,
+      "durationMinutes": 60
+    },
+    {
+      "name": "DJ Wasserfall",
+      "genre": "Liquid DnB",
+      "start": 1797058800,
+      "durationMinutes": 60
+    },
+    {
+      "name": "Jaguar Jens",
+      "genre": "Jungle Terror",
+      "start": 1797062400,
+      "durationMinutes": 60
+    },
+    {
+      "name": "Mücke Max",
+      "genre": "Bzzz Bass",
+      "start": 1797066000,
+      "durationMinutes": 60
+    },
+    {
+      "name": "Bambus Beats",
+      "genre": "Panda Psytrance",
+      "start": 1797069600,
+      "durationMinutes": 60
+    },
+    {
+      "name": "Ananas Andi",
+      "genre": "Pineapple Polka",
+      "start": 1797073200,
+      "durationMinutes": 60
+    },
+    {
+      "name": "Krokodil Kai",
+      "genre": "Swamp Hardcore",
+      "start": 1797076800,
+      "durationMinutes": 60
+    },
+    {
+      "name": "Open Decks",
+      "genre": "Jeder darf mal",
+      "start": 1797080400,
+      "durationMinutes": 60,
+      "openEnd": true
+    }
+  ]
 }
