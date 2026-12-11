@@ -5,175 +5,96 @@
 <title>Furlumin Jungle Line-up Overlay</title>
 <style>
 :root {
-  --cream: #f2ead2;
-  --dim: #b4b09a;
-  --faint: rgba(242, 234, 210, 0.45);
-  --orange: #ffaa46;
-  --green: #9fd36a;
-  --leaf: #7eb054;
-  --wood-a: #3a2a1c;
-  --wood-b: #2e2116;
-  --shade: rgba(14, 18, 10, 0.78);
-  --scale: 1;
+  --text: #efe8d6;
+  --dim: rgba(239, 232, 214, 0.6);
+  --faint: rgba(239, 232, 214, 0.35);
+  --accent: #f0a24a;
+  --bg: rgba(12, 14, 10, 0.62);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: transparent; overflow: hidden; }
 body {
-  font-family: "Bahnschrift", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
-  color: var(--cream);
   width: 1920px;
   height: 1080px;
   position: relative;
+  color: var(--text);
+  font-family: "Bahnschrift", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
 }
-.wood {
-  background:
-    linear-gradient(var(--shade), var(--shade)),
-    repeating-linear-gradient(0deg, transparent 0 46px, rgba(0, 0, 0, 0.35) 46px 48px),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 3px, transparent 3px 11px),
-    linear-gradient(180deg, var(--wood-a), var(--wood-b));
-  border: 2px solid rgba(255, 190, 110, 0.18);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45), inset 0 0 40px rgba(0, 0, 0, 0.35);
-  border-radius: 18px;
-}
-.leaf { width: 26px; height: 26px; flex: none; fill: var(--leaf); }
-.leaf.orange { fill: var(--orange); }
-.vine { position: absolute; top: -22px; left: -18px; width: 110px; height: 70px; pointer-events: none; }
-.vine svg { position: absolute; fill: var(--leaf); filter: drop-shadow(0 2px 3px rgba(0,0,0,0.5)); }
-.vine.right { left: auto; right: -18px; transform: scaleX(-1); }
-.pill {
-  display: inline-block;
-  font-weight: 700;
-  font-size: 15px;
-  letter-spacing: 2px;
-  padding: 4px 12px 3px;
-  border-radius: 20px;
-  color: #1a1208;
-  background: var(--orange);
-  text-transform: uppercase;
-}
-.pill.green { background: var(--green); }
-.pill.dim { background: rgba(242, 234, 210, 0.25); color: var(--cream); }
-.name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.genre { font-style: italic; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.time { color: var(--dim); font-weight: 600; font-variant-numeric: tabular-nums; }
-.track { height: 6px; border-radius: 3px; background: rgba(242, 234, 210, 0.15); overflow: hidden; }
-.fill { height: 100%; width: 0; background: var(--orange); border-radius: 3px; transition: width 1s linear; }
 .hidden { display: none !important; }
+.num { font-variant-numeric: tabular-nums; }
 
 #bar {
   position: absolute;
-  left: 40px;
-  right: 40px;
-  bottom: 36px;
-  height: 172px;
+  left: 0;
+  right: 0;
+  bottom: 48px;
+  height: 64px;
+  padding: 0 48px;
+  background: var(--bg);
   display: flex;
-  align-items: stretch;
+  align-items: center;
+  gap: 36px;
+  font-size: 26px;
   transform-origin: bottom center;
 }
-#bar .day {
-  width: 300px;
-  padding: 22px 26px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  border-right: 2px solid rgba(242, 234, 210, 0.08);
-}
-#bar .day .label { display: flex; align-items: center; gap: 10px; font-size: 30px; font-weight: 700; letter-spacing: 2px; color: var(--orange); }
-#bar .day .date { margin-top: 6px; font-size: 22px; color: var(--dim); }
-#bar .day .brand { margin-top: 10px; font-size: 15px; letter-spacing: 3px; color: var(--faint); text-transform: uppercase; }
-#bar .now { flex: 1; padding: 20px 30px 18px; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
-#bar .now .row { display: flex; align-items: baseline; gap: 18px; min-width: 0; }
-#bar .now .name { font-size: 48px; line-height: 1.05; }
-#bar .now .genre { font-size: 22px; }
-#bar .now .meta { display: flex; justify-content: space-between; align-items: center; margin: 6px 0 10px; }
-#bar .now .left { font-size: 22px; font-weight: 700; color: var(--orange); font-variant-numeric: tabular-nums; }
-#bar .next {
-  width: 420px;
-  padding: 20px 26px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  border-left: 2px solid rgba(242, 234, 210, 0.08);
-  min-width: 0;
-}
-#bar .next .name { font-size: 34px; margin-top: 8px; }
-#bar .next .info { display: flex; gap: 14px; margin-top: 4px; font-size: 20px; }
-#bar .next .in { color: var(--green); font-weight: 700; }
-#bar .message { flex: 1; display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 40px; font-weight: 700; letter-spacing: 2px; }
+#bar .day { color: var(--accent); letter-spacing: 1px; white-space: nowrap; }
+#bar .sep { width: 1px; height: 26px; background: var(--faint); flex: none; }
+#bar .now { display: flex; align-items: baseline; gap: 14px; min-width: 0; flex: 1; }
+#bar .label { color: var(--dim); white-space: nowrap; }
+#bar .name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#bar .genre { color: var(--dim); font-size: 21px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#bar .left { color: var(--dim); white-space: nowrap; }
+#bar .next { display: flex; align-items: baseline; gap: 12px; white-space: nowrap; }
+#bar .line { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--accent); transition: width 1s linear; }
 
 #side {
   position: absolute;
-  top: 40px;
-  right: 40px;
-  width: 440px;
-  padding: 26px 28px 22px;
+  top: 48px;
+  right: 48px;
+  width: 400px;
+  padding: 22px 26px;
+  background: var(--bg);
+  font-size: 22px;
   transform-origin: top right;
 }
-#side .head { display: flex; align-items: center; justify-content: space-between; }
-#side .title { font-size: 30px; font-weight: 700; letter-spacing: 3px; }
-#side .daylabel { margin-top: 4px; font-size: 20px; color: var(--orange); font-weight: 700; letter-spacing: 1px; }
-#side .card { margin-top: 18px; padding: 16px 18px; border-radius: 14px; background: rgba(255, 160, 60, 0.12); }
-#side .card .name { font-size: 38px; margin-top: 8px; }
-#side .card .genre { font-size: 19px; margin-top: 2px; }
-#side .card .meta { display: flex; justify-content: space-between; margin: 10px 0 8px; font-size: 19px; }
-#side .card .left { color: var(--orange); font-weight: 700; }
-#side .list { margin-top: 14px; }
-#side .item { display: flex; align-items: center; gap: 12px; padding: 9px 4px; border-bottom: 1px solid rgba(242, 234, 210, 0.07); font-size: 22px; }
-#side .item:last-child { border-bottom: none; }
-#side .item .time { width: 72px; flex: none; font-size: 20px; }
-#side .item .name { flex: 1; font-weight: 600; }
-#side .item .tag { font-size: 15px; font-weight: 700; letter-spacing: 1px; }
-#side .item.live .name, #side .item.live .time { color: var(--orange); }
-#side .item.next .tag { color: var(--green); }
-#side .item.past { opacity: 0.4; }
-#side .item .dot { width: 18px; flex: none; display: flex; justify-content: center; }
-#side .message { margin-top: 26px; font-size: 30px; font-weight: 700; text-align: center; line-height: 1.3; }
-#side .sub { margin-top: 8px; font-size: 19px; color: var(--dim); text-align: center; }
+#side .head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 12px; border-bottom: 1px solid var(--faint); }
+#side .title { font-weight: 600; letter-spacing: 1px; }
+#side .day { color: var(--accent); font-size: 19px; }
+#side .row { display: flex; gap: 16px; padding: 8px 0; align-items: baseline; }
+#side .row .t { width: 64px; flex: none; color: var(--dim); }
+#side .row .n { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#side .row .s { color: var(--dim); font-size: 18px; white-space: nowrap; }
+#side .row.live .t, #side .row.live .n, #side .row.live .s { color: var(--accent); }
+#side .row.live .n { font-weight: 600; }
+#side .row.past { opacity: 0.4; }
+#side .msg { padding-top: 14px; color: var(--dim); }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute">
-  <defs>
-    <symbol id="leaf" viewBox="0 0 64 64"><path d="M6 34 C 14 14, 40 6, 58 10 C 54 30, 40 52, 14 54 C 10 54, 8 50, 10 46 L 30 30 L 8 40 Z"/></symbol>
-  </defs>
-</svg>
 
-<div id="bar" class="wood hidden">
-  <div class="vine"><svg style="width:46px;height:46px;left:0;top:10px;transform:rotate(-20deg)"><use href="#leaf"/></svg><svg style="width:34px;height:34px;left:30px;top:0;transform:rotate(25deg)"><use href="#leaf"/></svg><svg style="width:28px;height:28px;left:8px;top:40px;transform:rotate(-70deg)"><use href="#leaf"/></svg></div>
-  <div class="vine right"><svg style="width:40px;height:40px;left:0;top:12px;transform:rotate(-15deg)"><use href="#leaf"/></svg><svg style="width:30px;height:30px;left:28px;top:2px;transform:rotate(30deg)"><use href="#leaf"/></svg></div>
-  <div class="day">
-    <div class="label"><svg class="leaf"><use href="#leaf"/></svg><span id="b-day"></span></div>
-    <div class="date" id="b-date"></div>
-    <div class="brand" id="b-brand"></div>
-  </div>
+<div id="bar" class="hidden">
+  <span class="day" id="b-day"></span>
+  <span class="sep"></span>
   <div class="now" id="b-now">
-    <div><span class="pill" id="b-nowpill"></span></div>
-    <div class="row" style="margin-top:8px"><span class="name" id="b-name"></span><span class="genre" id="b-genre"></span></div>
-    <div class="meta"><span class="time" id="b-time"></span><span class="left" id="b-left"></span></div>
-    <div class="track" id="b-track"><div class="fill" id="b-fill"></div></div>
+    <span class="label" id="b-label"></span>
+    <span class="name" id="b-name"></span>
+    <span class="genre" id="b-genre"></span>
   </div>
+  <span class="left num" id="b-left"></span>
+  <span class="sep" id="b-sep2"></span>
   <div class="next" id="b-next">
-    <div><span class="pill green" id="b-nextpill"></span></div>
-    <div class="name" id="b-nname"></div>
-    <div class="info"><span class="time" id="b-ntime"></span><span class="in" id="b-nin"></span></div>
+    <span class="label" id="b-nlabel"></span>
+    <span class="name" id="b-nname"></span>
+    <span class="left num" id="b-ntime"></span>
   </div>
-  <div class="message hidden" id="b-msg"><svg class="leaf"><use href="#leaf"/></svg><span id="b-msgtext"></span><svg class="leaf" style="transform:scaleX(-1)"><use href="#leaf"/></svg></div>
+  <div class="line" id="b-line"></div>
 </div>
 
-<div id="side" class="wood hidden">
-  <div class="vine"><svg style="width:46px;height:46px;left:0;top:10px;transform:rotate(-20deg)"><use href="#leaf"/></svg><svg style="width:34px;height:34px;left:30px;top:0;transform:rotate(25deg)"><use href="#leaf"/></svg><svg style="width:28px;height:28px;left:8px;top:40px;transform:rotate(-70deg)"><use href="#leaf"/></svg></div>
-  <div class="head"><div class="title" id="s-title"></div><svg class="leaf"><use href="#leaf"/></svg></div>
-  <div class="daylabel" id="s-day"></div>
-  <div class="card" id="s-card">
-    <span class="pill" id="s-pill"></span>
-    <div class="name" id="s-name"></div>
-    <div class="genre" id="s-genre"></div>
-    <div class="meta"><span class="time" id="s-time"></span><span class="left" id="s-left"></span></div>
-    <div class="track" id="s-track"><div class="fill" id="s-fill"></div></div>
-  </div>
-  <div class="list" id="s-list"></div>
-  <div class="message hidden" id="s-msg"></div>
-  <div class="sub hidden" id="s-sub"></div>
+<div id="side" class="hidden">
+  <div class="head"><span class="title" id="s-title"></span><span class="day" id="s-day"></span></div>
+  <div id="s-list"></div>
+  <div class="msg hidden" id="s-msg"></div>
 </div>
 
 <script>
@@ -185,43 +106,39 @@ body {
   var SRC = q.get("src") || "https://raw.githubusercontent.com/MarlonXDev/furlumin-lineup/main/lineup_jungle.json";
   var SCALE = parseFloat(q.get("scale") || "1") || 1;
   var FIXED_NOW = q.get("now") ? parseInt(q.get("now"), 10) : null;
+  var START = Date.now();
   var GAP = 3 * 3600;
 
   var T = {
-    de: { title: "DJ LINE-UP", day: "TAG {0}", now: "Jetzt live", next: "Als Nächstes", then: "Danach", left: "noch {0}", in: "in {0}", openEnd: "Open End",
-          soon: "Line-up kommt bald", loading: "Line-up wird geladen …", error: "Line-up nicht erreichbar", thanks: "Danke fürs Zuschauen!", thanksSub: "Bis zum nächsten Event im Dschungel",
-          starts: "Start", dayOver: "Tag {0} ist vorbei", min: "{0} Min.", hm: "{0} Std. {1} Min.", dh: "{0} T. {1} Std.",
+    de: { title: "Line-up", day: "Tag {0}", now: "Jetzt", next: "Danach", first: "Gleich", left: "noch {0}", in: "in {0}", openEnd: "Open End",
+          soon: "Line-up folgt", thanks: "Danke fürs Zuschauen", min: "{0} Min.", h: "{0} Std.", hm: "{0} Std. {1} Min.", dh: "{0} T. {1} Std.",
           wd: ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"] },
-    en: { title: "DJ LINE-UP", day: "DAY {0}", now: "Live now", next: "Up next", then: "After that", left: "{0} left", in: "in {0}", openEnd: "Open End",
-          soon: "Line-up coming soon", loading: "Loading line-up …", error: "Line-up not reachable", thanks: "Thanks for watching!", thanksSub: "See you at the next jungle event",
-          starts: "Start", dayOver: "Day {0} is over", min: "{0} min", hm: "{0} h {1} min", dh: "{0} d {1} h",
+    en: { title: "Line-up", day: "Day {0}", now: "Now", next: "Next", first: "Up next", left: "{0} left", in: "in {0}", openEnd: "Open End",
+          soon: "Line-up coming soon", thanks: "Thanks for watching", min: "{0} min", h: "{0} h", hm: "{0} h {1} min", dh: "{0} d {1} h",
           wd: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] }
   }[LANG];
 
-  var data = null, failed = false, lastOk = 0;
+  var data = null;
   var $ = function (id) { return document.getElementById(id); };
   var root = $(LAYOUT);
-  root.classList.remove("hidden");
   if (SCALE !== 1) root.style.transform = "scale(" + SCALE + ")";
-  if (LAYOUT === "bar") $("b-brand").textContent = "";
 
   function nowSec() { return FIXED_NOW !== null ? FIXED_NOW + Math.floor((Date.now() - START) / 1000) : Math.floor(Date.now() / 1000); }
-  var START = Date.now();
-
   var fmtTime = new Intl.DateTimeFormat(LANG === "de" ? "de-DE" : "en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hour12: false });
   var fmtParts = new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "short", day: "numeric", month: "numeric" });
   function clock(t) { return fmtTime.format(new Date(t * 1000)); }
   function dateLabel(t) {
     var p = {}; fmtParts.formatToParts(new Date(t * 1000)).forEach(function (x) { p[x.type] = x.value; });
     var wd = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday);
-    return (wd >= 0 ? T.wd[wd] : p.weekday) + (LANG === "de" ? ", " + p.day + "." + p.month + "." : " " + p.month + "/" + p.day);
+    var w = wd >= 0 ? T.wd[wd] : p.weekday;
+    return LANG === "de" ? w + " " + p.day + "." + p.month + "." : w + " " + p.month + "/" + p.day;
   }
   function dur(s) {
     if (s < 0) s = 0;
     var m = Math.ceil(s / 60);
     if (m < 60) return T.min.replace("{0}", m);
     var h = Math.floor(m / 60);
-    if (h < 24) return m % 60 === 0 ? T.hm.split(" {1}")[0].replace("{0}", h) : T.hm.replace("{0}", h).replace("{1}", m % 60);
+    if (h < 24) return m % 60 === 0 ? T.h.replace("{0}", h) : T.hm.replace("{0}", h).replace("{1}", m % 60);
     return T.dh.replace("{0}", Math.floor(h / 24)).replace("{1}", h % 24);
   }
   function clean(s, n) { return String(s == null ? "" : s).replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, n); }
@@ -229,9 +146,8 @@ body {
   function show(id, on) { var e = $(id); if (e) e.classList.toggle("hidden", !on); }
 
   function parse(j) {
-    var list = Array.isArray(j && j.performers) ? j.performers : [];
     var out = [];
-    list.forEach(function (p) {
+    (Array.isArray(j && j.performers) ? j.performers : []).forEach(function (p) {
       var st = Number(p && p.start);
       if (!isFinite(st) || st < 1577836800 || st > 4102444800) return;
       var d = Number(p.durationMinutes);
@@ -241,129 +157,91 @@ body {
     });
     out.sort(function (a, b) { return a.start - b.start; });
     var days = [], prevEnd = 0;
-    out.forEach(function (p, i) {
+    out.forEach(function (p) {
       if (!days.length || p.start - prevEnd > GAP) days.push([]);
       days[days.length - 1].push(p);
       p.day = days.length - 1;
       prevEnd = Math.max(prevEnd, p.end);
     });
-    return { sets: out, days: days, world: clean(j && j.worldName, 40) };
+    return { sets: out, days: days };
   }
 
   function load() {
-    var url = SRC + (SRC.indexOf("?") >= 0 ? "&" : "?") + "t=" + Date.now();
-    fetch(url, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (j) { data = parse(j); failed = false; lastOk = Date.now(); render(); })
-      .catch(function () { failed = true; render(); });
+    fetch(SRC + (SRC.indexOf("?") >= 0 ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { data = parse(j); render(); })
+      .catch(function () { render(); });
   }
 
   function state(now) {
-    if (!data) return { kind: failed ? "error" : "loading" };
+    if (!data) return { kind: "wait" };
     if (!data.sets.length) return { kind: "soon" };
-    var last = data.sets[data.sets.length - 1];
-    if (now >= last.end) return { kind: "over" };
+    if (now >= data.sets[data.sets.length - 1].end) return { kind: "over" };
     var live = null, next = null;
-    for (var i = 0; i < data.sets.length; i++) {
-      var s = data.sets[i];
+    data.sets.forEach(function (s) {
       if (!live && now >= s.start && now < s.end) live = s;
       if (!next && now < s.start) next = s;
-    }
-    var day = live ? live.day : next.day;
+    });
     var hero = live || next;
+    var i = data.sets.indexOf(hero);
     var after = null;
-    var idx = data.sets.indexOf(hero);
-    if (live) after = next && next.day === day ? next : null;
-    else if (idx + 1 < data.sets.length && data.sets[idx + 1].day === day) after = data.sets[idx + 1];
-    return { kind: "run", live: live, hero: hero, after: after, day: day };
+    if (live) after = next && next.day === live.day ? next : null;
+    else if (i + 1 < data.sets.length && data.sets[i + 1].day === hero.day) after = data.sets[i + 1];
+    return { kind: "run", live: live, hero: hero, after: after, day: hero.day };
   }
 
   function render() {
-    var now = nowSec();
-    var st = state(now);
-    if (LAYOUT === "bar") renderBar(st, now); else renderSide(st, now);
+    var now = nowSec(), st = state(now);
+    if (st.kind === "wait") { root.classList.add("hidden"); return; }
+    root.classList.remove("hidden");
+    if (LAYOUT === "bar") bar(st, now); else side(st, now);
   }
 
-  function msgOf(st) {
-    if (st.kind === "loading") return [T.loading, ""];
-    if (st.kind === "error") return [T.error, ""];
-    if (st.kind === "soon") return [T.soon, ""];
-    return [T.thanks, T.thanksSub];
-  }
-
-  function renderBar(st, now) {
+  function bar(st, now) {
     var run = st.kind === "run";
-    show("b-now", run); show("b-next", run && !!st.after); show("b-msg", !run);
+    show("b-left", run); show("b-sep2", run && !!st.after); show("b-next", run && !!st.after); show("b-genre", run);
     if (!run) {
-      var m = msgOf(st);
-      text("b-msgtext", m[0] + (m[1] ? "  ·  " + m[1] : ""));
-      text("b-day", T.title); text("b-date", data && data.world ? data.world : "");
+      text("b-day", T.title);
+      text("b-label", "");
+      text("b-name", st.kind === "soon" ? T.soon : T.thanks);
+      $("b-line").style.width = "0";
       return;
     }
     var h = st.hero, live = !!st.live;
-    text("b-day", T.day.replace("{0}", st.day + 1));
-    text("b-date", dateLabel(data.days[st.day][0].start));
-    text("b-brand", data.world || "");
-    text("b-nowpill", live ? T.now : T.next);
-    $("b-nowpill").className = "pill" + (live ? "" : " green");
+    text("b-day", T.day.replace("{0}", st.day + 1) + "  ·  " + dateLabel(data.days[st.day][0].start));
+    text("b-label", live ? T.now : T.first);
     text("b-name", h.name);
     text("b-genre", h.genre);
-    text("b-time", clock(h.start) + " – " + (h.open ? T.openEnd : clock(h.end)));
     text("b-left", live ? (h.open ? T.openEnd : T.left.replace("{0}", dur(h.end - now))) : T.in.replace("{0}", dur(h.start - now)));
-    $("b-left").style.color = live ? "var(--orange)" : "var(--green)";
-    var bar = live && !h.open;
-    show("b-track", bar);
-    if (bar) $("b-fill").style.width = Math.max(0, Math.min(100, (now - h.start) / (h.end - h.start) * 100)).toFixed(2) + "%";
+    $("b-line").style.width = live && !h.open ? Math.max(0, Math.min(100, (now - h.start) / (h.end - h.start) * 100)).toFixed(2) + "%" : "0";
     if (st.after) {
-      text("b-nextpill", live ? T.next : T.then);
+      text("b-nlabel", T.next);
       text("b-nname", st.after.name);
       text("b-ntime", clock(st.after.start));
-      text("b-nin", T.in.replace("{0}", dur(st.after.start - now)));
     }
   }
 
-  var lastListKey = "";
-  function renderSide(st, now) {
+  var lastKey = "";
+  function side(st, now) {
     text("s-title", T.title);
     var run = st.kind === "run";
-    show("s-card", run); show("s-list", run); show("s-msg", !run); show("s-sub", !run);
-    if (!run) {
-      var m = msgOf(st);
-      text("s-day", data && data.world ? data.world : "");
-      text("s-msg", m[0]); text("s-sub", m[1]); show("s-sub", !!m[1]);
-      return;
-    }
-    var h = st.hero, live = !!st.live;
-    text("s-day", T.day.replace("{0}", st.day + 1) + "  ·  " + dateLabel(data.days[st.day][0].start));
-    text("s-pill", live ? T.now : T.next);
-    $("s-pill").className = "pill" + (live ? "" : " green");
-    text("s-name", h.name);
-    text("s-genre", h.genre);
-    text("s-time", clock(h.start) + " – " + (h.open ? T.openEnd : clock(h.end)));
-    text("s-left", live ? (h.open ? T.openEnd : T.left.replace("{0}", dur(h.end - now))) : T.in.replace("{0}", dur(h.start - now)));
-    $("s-left").style.color = live ? "var(--orange)" : "var(--green)";
-    var bar = live && !h.open;
-    show("s-track", bar);
-    if (bar) $("s-fill").style.width = Math.max(0, Math.min(100, (now - h.start) / (h.end - h.start) * 100)).toFixed(2) + "%";
-    var sets = data.days[st.day];
+    show("s-list", run); show("s-msg", !run);
+    if (!run) { text("s-day", ""); text("s-msg", st.kind === "soon" ? T.soon : T.thanks); return; }
+    text("s-day", T.day.replace("{0}", st.day + 1) + " · " + dateLabel(data.days[st.day][0].start));
     var key = st.day + "|" + Math.floor(now / 60);
-    if (key === lastListKey) return;
-    lastListKey = key;
+    if (key === lastKey) return;
+    lastKey = key;
     var box = $("s-list");
     box.innerHTML = "";
-    var nextSet = null;
-    for (var i = 0; i < sets.length; i++) if (now < sets[i].start) { nextSet = sets[i]; break; }
-    sets.forEach(function (s) {
-      var isLive = now >= s.start && now < s.end, past = now >= s.end, isNext = s === nextSet;
+    data.days[st.day].forEach(function (s) {
+      var isLive = now >= s.start && now < s.end, past = now >= s.end;
       var row = document.createElement("div");
-      row.className = "item" + (isLive ? " live" : "") + (past ? " past" : "") + (isNext ? " next" : "");
-      var dot = document.createElement("div"); dot.className = "dot";
-      if (isLive || isNext) { dot.innerHTML = '<svg class="leaf' + (isLive ? " orange" : "") + '" style="width:18px;height:18px"><use href="#leaf"/></svg>'; }
-      var t = document.createElement("div"); t.className = "time"; t.textContent = clock(s.start);
-      var n = document.createElement("div"); n.className = "name"; n.textContent = s.name;
-      var tag = document.createElement("div"); tag.className = "tag";
-      tag.textContent = isLive ? "LIVE" : (isNext ? T.in.replace("{0}", dur(s.start - now)) : "");
-      tag.style.color = isLive ? "var(--orange)" : "var(--green)";
-      row.appendChild(dot); row.appendChild(t); row.appendChild(n); row.appendChild(tag);
+      row.className = "row" + (isLive ? " live" : "") + (past ? " past" : "");
+      var t = document.createElement("span"); t.className = "t num"; t.textContent = clock(s.start);
+      var n = document.createElement("span"); n.className = "n"; n.textContent = s.name;
+      var x = document.createElement("span"); x.className = "s num";
+      x.textContent = isLive ? (s.open ? T.openEnd : T.left.replace("{0}", dur(s.end - now))) : "";
+      row.appendChild(t); row.appendChild(n); row.appendChild(x);
       box.appendChild(row);
     });
   }
