@@ -4,63 +4,48 @@
 <meta charset="utf-8">
 <title>Furlumin Jungle Start</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Saira:wght@500;600;700&family=Saira+Condensed:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Saira:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root {
-  --text: #f4efe2;
-  --dim: rgba(244, 239, 226, 0.65);
-  --accent: #e8913a;
-  --panel: #141613;
-}
+:root { --text: #f3ead2; --dim: rgba(243, 234, 210, 0.62); --warm: #e9b25a; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 100vw; height: 100vh; overflow: hidden; background: transparent; }
-#stage {
-  position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0;
-  font-family: "Saira", "Bahnschrift", "Segoe UI", sans-serif; color: var(--text);
-  -webkit-font-smoothing: antialiased;
-}
-#stage.bg { background: #070806; }
-#grid { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: none; }
-#vignette { position: absolute; inset: 0; display: none; background: radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.75) 100%); }
-#stage.bg #grid, #stage.bg #vignette { display: block; }
-.box { position: absolute; background: var(--panel); border: 3px solid var(--accent); animation: pulse 3.2s ease-in-out infinite; }
-@keyframes pulse {
-  0%, 100% { box-shadow: 0 0 16px rgba(232, 145, 58, 0.4), 0 0 46px rgba(232, 145, 58, 0.15), inset 0 0 26px rgba(232, 145, 58, 0.08); }
-  50% { box-shadow: 0 0 26px rgba(232, 145, 58, 0.75), 0 0 90px rgba(232, 145, 58, 0.3), inset 0 0 40px rgba(232, 145, 58, 0.16); }
-}
-.box::before, .box::after { content: ""; position: absolute; width: 70px; height: 70px; border-color: #fff; border-style: solid; filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.7)); }
-.box::before { top: -16px; right: -16px; border-width: 8px 8px 0 0; }
-.box::after { bottom: -16px; left: -16px; border-width: 0 0 8px 8px; }
-#card { left: 250px; top: 160px; width: 760px; height: 760px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px; text-align: center; }
-#logo { max-width: 300px; max-height: 260px; margin-bottom: 40px; }
-#name { font-size: 104px; font-weight: 700; line-height: 1.02; letter-spacing: 1px; text-shadow: 0 0 24px rgba(244, 239, 226, 0.35); }
-#with { font-size: 30px; font-weight: 600; margin: 18px 0 4px; color: var(--dim); }
-#genre { font-size: 64px; font-weight: 600; line-height: 1.08; }
-#brand { position: absolute; left: 1180px; top: 300px; width: 560px; text-align: center; }
-#brand .world { font-size: 72px; font-weight: 700; letter-spacing: 6px; line-height: 1; text-transform: uppercase; text-shadow: 0 0 22px rgba(244, 239, 226, 0.3); }
-#brand .day { text-shadow: 0 0 14px rgba(232, 145, 58, 0.8); }
-#brand .day { margin-top: 14px; font-size: 30px; color: var(--accent); letter-spacing: 3px; text-transform: uppercase; }
-#timer { left: 1210px; top: 540px; width: 500px; height: 170px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-#timer::before, #timer::after { width: 56px; height: 56px; }
-#tlabel { font-size: 34px; font-weight: 600; }
-#tvalue { font-family: "Saira Condensed", "Bahnschrift", sans-serif; font-size: 92px; font-weight: 600; letter-spacing: 8px; line-height: 1; font-variant-numeric: tabular-nums; text-shadow: 0 0 20px rgba(232, 145, 58, 0.55); }
-#msg { position: absolute; left: 0; right: 0; top: 480px; text-align: center; font-size: 64px; font-weight: 700; }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; font-family: "Saira", "Bahnschrift", "Segoe UI", sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; }
+#back, #mist, .leaf { display: none; }
+#stage.bg #back, #stage.bg #mist, #stage.bg .leaf { display: block; }
+#back { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 70% at 50% 40%, #2e5033 0%, #1d3622 50%, #142a19 100%); }
+#mist { position: absolute; left: 0; right: 0; bottom: 0; height: 420px; background: linear-gradient(to top, rgba(4, 9, 6, 0.55), rgba(4, 9, 6, 0)); }
+.leaf { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; animation: sway ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(var(--a)); } to { transform: rotate(var(--b)); } }
+#text { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-bottom: 20px; }
+#head { font-family: "Oswald", "Bahnschrift", sans-serif; font-size: 34px; font-weight: 500; letter-spacing: 10px; text-transform: uppercase; color: var(--dim); }
+#head b { color: var(--warm); font-weight: 500; }
+#logo { max-width: 280px; max-height: 200px; margin-top: 46px; filter: drop-shadow(0 0 18px rgba(0, 0, 0, 0.6)); }
+#name { font-family: "Oswald", "Bahnschrift", sans-serif; font-size: 150px; font-weight: 600; line-height: 1.05; letter-spacing: 3px; text-transform: uppercase; margin-top: 34px; text-shadow: 0 0 40px rgba(233, 178, 90, 0.35), 0 4px 30px rgba(0, 0, 0, 0.6); white-space: nowrap; }
+#genre { font-size: 44px; font-weight: 500; color: var(--warm); margin-top: 6px; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.7); }
+#count { margin-top: 70px; display: flex; align-items: center; gap: 34px; }
+#count .line { width: 150px; height: 2px; background: linear-gradient(90deg, rgba(243, 234, 210, 0), rgba(243, 234, 210, 0.55)); }
+#count .line.r { background: linear-gradient(90deg, rgba(243, 234, 210, 0.55), rgba(243, 234, 210, 0)); }
+#tlabel { font-size: 28px; font-weight: 500; letter-spacing: 4px; text-transform: uppercase; color: var(--dim); }
+#tvalue { font-family: "Oswald", "Bahnschrift", sans-serif; font-size: 78px; font-weight: 500; letter-spacing: 4px; font-variant-numeric: tabular-nums; line-height: 1; margin-top: 6px; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7); }
+#msg { font-family: "Oswald", "Bahnschrift", sans-serif; font-size: 72px; font-weight: 500; letter-spacing: 3px; text-shadow: 0 2px 20px rgba(0, 0, 0, 0.7); }
 .hidden { display: none !important; }
 </style>
 </head>
 <body>
 <div id="stage">
-  <canvas id="grid" width="1920" height="1080"></canvas>
-  <div id="vignette"></div>
-  <div id="card" class="box hidden">
-    <img id="logo" class="hidden" alt="">
-    <div id="name"></div>
-    <div id="with"></div>
-    <div id="genre"></div>
+  <div id="back"></div>
+  <div id="leaves"></div>
+  <div id="mist"></div>
+  <div id="text">
+    <div id="main" class="hidden" style="display:flex;flex-direction:column;align-items:center">
+      <div id="head"></div>
+      <img id="logo" class="hidden" alt="">
+      <div id="name"></div>
+      <div id="genre"></div>
+      <div id="count"><div class="line"></div><div><div id="tlabel"></div><div id="tvalue"></div></div><div class="line r"></div></div>
+    </div>
+    <div id="msg" class="hidden"></div>
   </div>
-  <div id="brand" class="hidden"><div class="world" id="world"></div><div class="day" id="day"></div></div>
-  <div id="timer" class="box hidden"><div id="tlabel"></div><div id="tvalue"></div></div>
-  <div id="msg" class="hidden"></div>
 </div>
 <script>
 (function () {
@@ -71,21 +56,74 @@ html, body { width: 100vw; height: 100vh; overflow: hidden; background: transpar
   var START = Date.now();
   var GAP = 3 * 3600;
   var T = {
-    en: { starts: "Starts in:", live: "Live now", with: "with", day: "Day {0}", soon: "Line-up coming soon", error: "Line-up not reachable", over: "Thanks for being here" },
-    de: { starts: "Start in:", live: "Jetzt live", with: "mit", day: "Tag {0}", soon: "Line-up folgt", error: "Line-up nicht erreichbar", over: "Danke, dass ihr da wart" }
+    en: { starts: "Starts in", live: "Live now", day: "Day {0}", soon: "Line-up coming soon", error: "Line-up not reachable", over: "Thanks for being here" },
+    de: { starts: "Start in", live: "Jetzt live", day: "Tag {0}", soon: "Line-up folgt", error: "Line-up nicht erreichbar", over: "Danke, dass ihr da wart" }
   }[LANG];
   var $ = function (id) { return document.getElementById(id); };
   var stage = $("stage");
   if (q.get("bg") !== "0") stage.classList.add("bg");
   function fit() { stage.style.transform = "scale(" + Math.min(innerWidth / 1920, innerHeight / 1080) + ")"; }
   addEventListener("resize", fit); fit();
+
+  var seed = 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+  function frond(ctx, x, y, dir, len, bend, col) {
+    var pts = [], n = 60;
+    for (var i = 0; i <= n; i++) {
+      var t = i / n, a = dir + bend * t * t;
+      var px = i === 0 ? x : pts[i - 1][0] + Math.cos(a) * len / n;
+      var py = i === 0 ? y : pts[i - 1][1] + Math.sin(a) * len / n;
+      pts.push([px, py, a]);
+    }
+    ctx.strokeStyle = col; ctx.lineWidth = 7; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+    pts.forEach(function (p) { ctx.lineTo(p[0], p[1]); }); ctx.stroke();
+    ctx.fillStyle = col;
+    for (var k = 4; k < n; k += 2) {
+      var p = pts[k], t2 = k / n;
+      var L = len * 0.36 * Math.pow(Math.sin(Math.PI * Math.min(1, t2 * 1.05)), 0.6) * (1 - 0.35 * t2);
+      [-1, 1].forEach(function (s) {
+        var la = p[2] + s * (0.95 - 0.25 * t2) + 0.35 * t2 + (rnd() - 0.5) * 0.12;
+        var tx = p[0] + Math.cos(la) * L, ty = p[1] + Math.sin(la) * L + L * 0.25;
+        var w = L * 0.11, na = la + Math.PI / 2;
+        ctx.beginPath();
+        ctx.moveTo(p[0] + Math.cos(na) * w * 0.5, p[1] + Math.sin(na) * w * 0.5);
+        ctx.quadraticCurveTo(p[0] + Math.cos(la) * L * 0.5 + Math.cos(na) * w, p[1] + Math.sin(la) * L * 0.5 + Math.sin(na) * w + L * 0.06, tx, ty);
+        ctx.quadraticCurveTo(p[0] + Math.cos(la) * L * 0.5 - Math.cos(na) * w, p[1] + Math.sin(la) * L * 0.5 - Math.sin(na) * w + L * 0.06, p[0] - Math.cos(na) * w * 0.5, p[1] - Math.sin(na) * w * 0.5);
+        ctx.fill();
+      });
+    }
+  }
+  function broad(ctx, x, y, dir, len, col, rib) {
+    var w = len * 0.42, ex = x + Math.cos(dir) * len, ey = y + Math.sin(dir) * len, na = dir + Math.PI / 2;
+    var mx = x + Math.cos(dir) * len * 0.45, my = y + Math.sin(dir) * len * 0.45;
+    ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x, y);
+    ctx.bezierCurveTo(mx + Math.cos(na) * w, my + Math.sin(na) * w, ex + Math.cos(na) * w * 0.25, ey + Math.sin(na) * w * 0.25, ex, ey);
+    ctx.bezierCurveTo(ex - Math.cos(na) * w * 0.25, ey - Math.sin(na) * w * 0.25, mx - Math.cos(na) * w, my - Math.sin(na) * w, x, y);
+    ctx.fill();
+    ctx.strokeStyle = rib; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(ex, ey); ctx.stroke();
+  }
+  var layers = [
+    { ox: -40, oy: -60, a: "-1.2deg", b: "1.4deg", d: 9, draw: function (c) { frond(c, -40, -60, 0.55, 760, 0.7, "#050c07"); frond(c, -60, 120, 0.05, 640, 0.9, "#030805"); broad(c, -30, 420, 0.25, 300, "#060e08", "#0f2014"); } },
+    { ox: 1960, oy: -60, a: "1.2deg", b: "-1.5deg", d: 10, draw: function (c) { frond(c, 1960, -60, Math.PI - 0.55, 780, -0.7, "#050c07"); frond(c, 1980, 160, Math.PI - 0.1, 600, -0.95, "#030805"); broad(c, 1950, 470, Math.PI - 0.3, 280, "#060e08", "#0f2014"); } },
+    { ox: -60, oy: 1140, a: "1deg", b: "-1deg", d: 11, draw: function (c) { frond(c, -60, 1140, -0.75, 620, -0.35, "#020503"); broad(c, 140, 1120, -1.2, 330, "#030704", "#0a160d"); broad(c, 30, 1100, -0.75, 380, "#010302", "#08120b"); } },
+    { ox: 1980, oy: 1140, a: "-1deg", b: "1deg", d: 12, draw: function (c) { frond(c, 1980, 1140, Math.PI + 0.75, 640, 0.35, "#020503"); broad(c, 1780, 1120, Math.PI + 1.2, 320, "#030704", "#0a160d"); broad(c, 1890, 1100, Math.PI + 0.75, 390, "#010302", "#08120b"); } }
+  ];
+  layers.forEach(function (l, i) {
+    var cv = document.createElement("canvas"); cv.width = 1920; cv.height = 1080; cv.className = "leaf";
+    cv.style.transformOrigin = l.ox + "px " + l.oy + "px";
+    cv.style.setProperty("--a", l.a); cv.style.setProperty("--b", l.b);
+    cv.style.animationDuration = l.d + "s"; cv.style.animationDelay = (-i * 2.3) + "s";
+    var c = cv.getContext("2d"); seed = 11 + i * 97; l.draw(c);
+    $("leaves").appendChild(cv);
+  });
+
   function now() { return FIXED_NOW !== null ? FIXED_NOW + Math.floor((Date.now() - START) / 1000) : Math.floor(Date.now() / 1000); }
   function clean(s, n) { return String(s == null ? "" : s).replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, n); }
   function show(id, on) { $(id).classList.toggle("hidden", !on); }
   function text(id, s) { if ($(id).textContent !== s) $(id).textContent = s; }
   function pad(n) { return n < 10 ? "0" + n : "" + n; }
   var sets = null, failed = false;
-
   function parse(j) {
     var out = [];
     (Array.isArray(j && j.performers) ? j.performers : []).forEach(function (p) {
@@ -97,7 +135,7 @@ html, body { width: 100vw; height: 100vh; overflow: hidden; background: transpar
     });
     out.sort(function (a, b) { return a.start - b.start; });
     var day = -1, prevEnd = 0;
-    out.forEach(function (p) { if (day < 0 || p.start - prevEnd > GAP) day++; p.day = day; p.first = !out.some(function (o) { return o !== p && o.day === day && o.start < p.start; }); prevEnd = Math.max(prevEnd, p.end); });
+    out.forEach(function (p) { if (day < 0 || p.start - prevEnd > GAP) { day++; p.first = true; } p.day = day; prevEnd = Math.max(prevEnd, p.end); });
     return { sets: out, world: clean(j && j.worldName, 40) };
   }
   function load() {
@@ -107,71 +145,35 @@ html, body { width: 100vw; height: 100vh; overflow: hidden; background: transpar
       .catch(function () { failed = true; render(); });
   }
   function render() {
-    var t = now();
-    var main = false;
+    var t = now(), main = false;
     if (sets && sets.sets.length) {
       var list = sets.sets, opener = null;
-      for (var i = 0; i < list.length; i++) {
-        var p = list[i];
-        if (!p.first) continue;
+      for (var i = 0; i < list.length && !opener; i++) {
+        var p = list[i]; if (!p.first) continue;
         var dayEnd = 0;
         list.forEach(function (o) { if (o.day === p.day) dayEnd = Math.max(dayEnd, o.end); });
-        if (t < dayEnd) { opener = p; break; }
+        if (t < dayEnd) opener = p;
       }
       if (opener) {
         main = true;
+        $("head").innerHTML = "";
+        $("head").appendChild(document.createTextNode((sets.world || "Furlumin Jungle") + "  ·  "));
+        var b = document.createElement("b"); b.textContent = T.day.replace("{0}", opener.day + 1); $("head").appendChild(b);
         text("name", opener.name);
-        text("with", opener.genre ? T.with : "");
         text("genre", opener.genre);
         if (opener.logo) { if ($("logo").getAttribute("src") !== opener.logo) $("logo").src = opener.logo; show("logo", true); } else show("logo", false);
-        text("world", sets.world || "");
-        text("day", T.day.replace("{0}", opener.day + 1));
         var left = opener.start - t;
         if (left > 0) {
           var h = Math.floor(left / 3600), m = Math.floor(left % 3600 / 60), s = left % 60;
           text("tlabel", T.starts);
           text("tvalue", h > 0 ? h + ":" + pad(m) + ":" + pad(s) : pad(m) + ":" + pad(s));
-        } else {
-          text("tlabel", "");
-          text("tvalue", T.live.toUpperCase());
-        }
-      } else {
-        text("msg", T.over);
-      }
-    } else {
-      text("msg", !sets ? (failed ? T.error : "") : T.soon);
-    }
-    show("card", main); show("brand", main); show("timer", main); show("msg", !main);
-    var n = $("name"); n.style.fontSize = ""; var size = 104;
-    while (n.scrollWidth > 640 && size > 50) { size -= 4; n.style.fontSize = size + "px"; }
+        } else { text("tlabel", ""); text("tvalue", T.live); }
+      } else text("msg", T.over);
+    } else text("msg", !sets ? (failed ? T.error : "") : T.soon);
+    show("main", main); show("msg", !main);
+    var n = $("name"); n.style.fontSize = ""; var size = 150;
+    while (n.scrollWidth > 1300 && size > 70) { size -= 6; n.style.fontSize = size + "px"; }
   }
-  var cv = $("grid"), cx = cv.getContext("2d"), C = 40, COLS = 48, ROWS = 27, cells = [];
-  var lines = document.createElement("canvas"); lines.width = 1920; lines.height = 1080;
-  var lx = lines.getContext("2d");
-  for (var gx = 0; gx <= COLS; gx++) { lx.fillStyle = gx % 4 === 0 ? "rgba(232,145,58,0.16)" : "rgba(232,145,58,0.06)"; lx.fillRect(gx * C, 0, 1, 1080); }
-  for (var gy = 0; gy <= ROWS; gy++) { lx.fillStyle = gy % 4 === 0 ? "rgba(232,145,58,0.16)" : "rgba(232,145,58,0.06)"; lx.fillRect(0, gy * C, 1920, 1); }
-  function spawn(ts) { cells.push({ x: Math.floor(Math.random() * COLS), y: Math.floor(Math.random() * ROWS), t0: ts, d: 1800 + Math.random() * 2600, a: 0.16 + Math.random() * 0.36 }); }
-  function frame(ts) {
-    if (stage.classList.contains("bg")) {
-      cx.clearRect(0, 0, 1920, 1080);
-      while (cells.length < 44) spawn(ts - Math.random() * 1500);
-      cells = cells.filter(function (c) { return ts - c.t0 < c.d; });
-      cells.forEach(function (c) {
-        var k = Math.sin(Math.PI * (ts - c.t0) / c.d);
-        cx.fillStyle = "rgba(232,145,58," + (c.a * k).toFixed(3) + ")";
-        cx.fillRect(c.x * C + 1, c.y * C + 1, C - 1, C - 1);
-      });
-      cx.drawImage(lines, 0, 0);
-      var sx = (ts / 9000 % 1) * 2600 - 340;
-      var g = cx.createLinearGradient(sx - 260, 0, sx + 260, 0);
-      g.addColorStop(0, "rgba(232,145,58,0)"); g.addColorStop(0.5, "rgba(232,145,58,0.07)"); g.addColorStop(1, "rgba(232,145,58,0)");
-      cx.fillStyle = g; cx.fillRect(sx - 260, 0, 520, 1080);
-      cx.save(); cx.globalCompositeOperation = "lighter"; cx.globalAlpha = 0.9;
-      cx.beginPath(); cx.rect(sx - 160, 0, 320, 1080); cx.clip(); cx.drawImage(lines, 0, 0); cx.restore();
-    }
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
   load(); setInterval(load, 60000); setInterval(render, 1000);
 })();
 </script>
