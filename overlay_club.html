@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Furlumin Jungle Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root { --text: #f4efe2; --panel: rgba(20, 22, 19, 0.92); --accent: #e8913a; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100vw; height: 100vh; overflow: hidden; background: transparent; }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; font-family: "Saira", "Bahnschrift", "Segoe UI", sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; }
+#box { position: absolute; right: 56px; bottom: 56px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; transition: opacity 0.6s; }
+.tag { position: relative; background: var(--panel); padding: 8px 20px 9px; font-weight: 600; white-space: nowrap; }
+.tag::before, .tag::after { content: ""; position: absolute; width: 22px; height: 22px; border-color: #fff; border-style: solid; }
+.tag::before { top: -7px; right: -7px; border-width: 4px 4px 0 0; }
+.tag::after { bottom: -7px; left: -7px; border-width: 0 0 4px 4px; }
+#logoTag { padding: 10px; }
+#logo { display: block; width: 64px; height: 64px; object-fit: contain; }
+#name { font-size: 34px; }
+#genre { font-size: 26px; }
+#label { font-size: 17px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); padding: 4px 14px 5px; }
+#label::before, #label::after { display: none; }
+.hidden { display: none !important; }
+#box.off { opacity: 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="box" class="off">
+    <div class="tag hidden" id="logoTag"><img id="logo" alt=""></div>
+    <div class="tag hidden" id="label"></div>
+    <div class="tag" id="name"></div>
+    <div class="tag" id="genre"></div>
+  </div>
+</div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var LANG = (q.get("lang") || "en").toLowerCase() === "de" ? "de" : "en";
+  var SRC = q.get("src") || "https://raw.githubusercontent.com/MarlonXDev/furlumin-lineup/main/lineup_jungle.json";
+  var FIXED_NOW = q.get("now") ? parseInt(q.get("now"), 10) : null;
+  var SHOW_NEXT = q.get("next") === "1";
+  var START = Date.now();
+  var T = { en: { next: "Up next" }, de: { next: "Gleich" } }[LANG];
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $("stage");
+  function fit() { stage.style.transform = "scale(" + Math.min(innerWidth / 1920, innerHeight / 1080) + ")"; }
+  addEventListener("resize", fit); fit();
+  function now() { return FIXED_NOW !== null ? FIXED_NOW + Math.floor((Date.now() - START) / 1000) : Math.floor(Date.now() / 1000); }
+  function clean(s, n) { return String(s == null ? "" : s).replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, n); }
+  function text(id, s) { if ($(id).textContent !== s) $(id).textContent = s; }
+  var sets = null;
+  function load() {
+    fetch(SRC + (SRC.indexOf("?") >= 0 ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (j) {
+        var out = [];
+        (Array.isArray(j && j.performers) ? j.performers : []).forEach(function (p) {
+          var st = Number(p && p.start);
+          if (!isFinite(st) || st < 1577836800 || st > 4102444800) return;
+          var d = Number(p.durationMinutes); if (!isFinite(d) || d <= 0) d = 60;
+          var logo = typeof p.logo === "string" && /^https:\/\//.test(p.logo) ? p.logo : "";
+          out.push({ name: clean(p.name, 40) || "TBA", genre: clean(p.genre, 40), start: Math.floor(st), end: Math.floor(st) + Math.min(d, 720) * 60, logo: logo });
+        });
+        out.sort(function (a, b) { return a.start - b.start; });
+        sets = out; render();
+      })
+      .catch(function () { render(); });
+  }
+  function render() {
+    var t = now(), live = null, next = null;
+    (sets || []).forEach(function (p) { if (!live && t >= p.start && t < p.end) live = p; if (!next && t < p.start) next = p; });
+    var p = live || (SHOW_NEXT && next && next.start - t < 1800 ? next : null);
+    $("box").classList.toggle("off", !p);
+    if (!p) return;
+    $("label").classList.toggle("hidden", p === live);
+    text("label", T.next);
+    text("name", p.name);
+    text("genre", p.genre);
+    $("genre").classList.toggle("hidden", !p.genre);
+    if (p.logo) { if ($("logo").getAttribute("src") !== p.logo) $("logo").src = p.logo; $("logoTag").classList.remove("hidden"); }
+    else $("logoTag").classList.add("hidden");
+  }
+  load(); setInterval(load, 60000); setInterval(render, 1000);
+})();
+</script>
+</body>
+</html>

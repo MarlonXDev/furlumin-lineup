@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Furlumin Jungle Start</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@500;600;700&family=Saira+Condensed:wght@600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --text: #f4efe2;
+  --dim: rgba(244, 239, 226, 0.65);
+  --accent: #e8913a;
+  --panel: #141613;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100vw; height: 100vh; overflow: hidden; background: transparent; }
+#stage {
+  position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0;
+  font-family: "Saira", "Bahnschrift", "Segoe UI", sans-serif; color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+#stage.bg {
+  background-color: #070806;
+  background-image:
+    linear-gradient(rgba(232, 145, 58, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232, 145, 58, 0.07) 1px, transparent 1px),
+    linear-gradient(rgba(232, 145, 58, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232, 145, 58, 0.035) 1px, transparent 1px);
+  background-size: 160px 160px, 160px 160px, 40px 40px, 40px 40px;
+}
+.box { position: absolute; background: var(--panel); border: 3px solid var(--accent); box-shadow: 0 0 18px rgba(232, 145, 58, 0.35); }
+.box::before, .box::after { content: ""; position: absolute; width: 70px; height: 70px; border-color: #fff; border-style: solid; }
+.box::before { top: -16px; right: -16px; border-width: 8px 8px 0 0; }
+.box::after { bottom: -16px; left: -16px; border-width: 0 0 8px 8px; }
+#card { left: 250px; top: 160px; width: 760px; height: 760px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px; text-align: center; }
+#logo { max-width: 300px; max-height: 260px; margin-bottom: 40px; }
+#name { font-size: 104px; font-weight: 700; line-height: 1.02; letter-spacing: 1px; }
+#with { font-size: 30px; font-weight: 600; margin: 18px 0 4px; color: var(--dim); }
+#genre { font-size: 64px; font-weight: 600; line-height: 1.08; }
+#brand { position: absolute; left: 1180px; top: 300px; width: 560px; text-align: center; }
+#brand .world { font-size: 72px; font-weight: 700; letter-spacing: 6px; line-height: 1; text-transform: uppercase; }
+#brand .day { margin-top: 14px; font-size: 30px; color: var(--accent); letter-spacing: 3px; text-transform: uppercase; }
+#timer { left: 1210px; top: 540px; width: 500px; height: 170px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+#timer::before, #timer::after { width: 56px; height: 56px; }
+#tlabel { font-size: 34px; font-weight: 600; }
+#tvalue { font-family: "Saira Condensed", "Bahnschrift", sans-serif; font-size: 92px; font-weight: 600; letter-spacing: 8px; line-height: 1; font-variant-numeric: tabular-nums; }
+#msg { position: absolute; left: 0; right: 0; top: 480px; text-align: center; font-size: 64px; font-weight: 700; }
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="card" class="box hidden">
+    <img id="logo" class="hidden" alt="">
+    <div id="name"></div>
+    <div id="with"></div>
+    <div id="genre"></div>
+  </div>
+  <div id="brand" class="hidden"><div class="world" id="world"></div><div class="day" id="day"></div></div>
+  <div id="timer" class="box hidden"><div id="tlabel"></div><div id="tvalue"></div></div>
+  <div id="msg" class="hidden"></div>
+</div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var LANG = (q.get("lang") || "en").toLowerCase() === "de" ? "de" : "en";
+  var SRC = q.get("src") || "https://raw.githubusercontent.com/MarlonXDev/furlumin-lineup/main/lineup_jungle.json";
+  var FIXED_NOW = q.get("now") ? parseInt(q.get("now"), 10) : null;
+  var START = Date.now();
+  var GAP = 3 * 3600;
+  var T = {
+    en: { starts: "Starts in:", live: "Live now", with: "with", day: "Day {0}", soon: "Line-up coming soon", error: "Line-up not reachable", over: "Thanks for being here" },
+    de: { starts: "Start in:", live: "Jetzt live", with: "mit", day: "Tag {0}", soon: "Line-up folgt", error: "Line-up nicht erreichbar", over: "Danke, dass ihr da wart" }
+  }[LANG];
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $("stage");
+  if (q.get("bg") !== "0") stage.classList.add("bg");
+  function fit() { stage.style.transform = "scale(" + Math.min(innerWidth / 1920, innerHeight / 1080) + ")"; }
+  addEventListener("resize", fit); fit();
+  function now() { return FIXED_NOW !== null ? FIXED_NOW + Math.floor((Date.now() - START) / 1000) : Math.floor(Date.now() / 1000); }
+  function clean(s, n) { return String(s == null ? "" : s).replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, n); }
+  function show(id, on) { $(id).classList.toggle("hidden", !on); }
+  function text(id, s) { if ($(id).textContent !== s) $(id).textContent = s; }
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  var sets = null, failed = false;
+
+  function parse(j) {
+    var out = [];
+    (Array.isArray(j && j.performers) ? j.performers : []).forEach(function (p) {
+      var st = Number(p && p.start);
+      if (!isFinite(st) || st < 1577836800 || st > 4102444800) return;
+      var d = Number(p.durationMinutes); if (!isFinite(d) || d <= 0) d = 60;
+      var logo = typeof p.logo === "string" && /^https:\/\//.test(p.logo) ? p.logo : "";
+      out.push({ name: clean(p.name, 40) || "TBA", genre: clean(p.genre, 40), start: Math.floor(st), end: Math.floor(st) + Math.min(d, 720) * 60, logo: logo });
+    });
+    out.sort(function (a, b) { return a.start - b.start; });
+    var day = -1, prevEnd = 0;
+    out.forEach(function (p) { if (day < 0 || p.start - prevEnd > GAP) day++; p.day = day; p.first = !out.some(function (o) { return o !== p && o.day === day && o.start < p.start; }); prevEnd = Math.max(prevEnd, p.end); });
+    return { sets: out, world: clean(j && j.worldName, 40) };
+  }
+  function load() {
+    fetch(SRC + (SRC.indexOf("?") >= 0 ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (j) { sets = parse(j); failed = false; render(); })
+      .catch(function () { failed = true; render(); });
+  }
+  function render() {
+    var t = now();
+    var main = false;
+    if (sets && sets.sets.length) {
+      var list = sets.sets, opener = null;
+      for (var i = 0; i < list.length; i++) {
+        var p = list[i];
+        if (!p.first) continue;
+        var dayEnd = 0;
+        list.forEach(function (o) { if (o.day === p.day) dayEnd = Math.max(dayEnd, o.end); });
+        if (t < dayEnd) { opener = p; break; }
+      }
+      if (opener) {
+        main = true;
+        text("name", opener.name);
+        text("with", opener.genre ? T.with : "");
+        text("genre", opener.genre);
+        if (opener.logo) { if ($("logo").getAttribute("src") !== opener.logo) $("logo").src = opener.logo; show("logo", true); } else show("logo", false);
+        text("world", sets.world || "");
+        text("day", T.day.replace("{0}", opener.day + 1));
+        var left = opener.start - t;
+        if (left > 0) {
+          var h = Math.floor(left / 3600), m = Math.floor(left % 3600 / 60), s = left % 60;
+          text("tlabel", T.starts);
+          text("tvalue", h > 0 ? h + ":" + pad(m) + ":" + pad(s) : pad(m) + ":" + pad(s));
+        } else {
+          text("tlabel", "");
+          text("tvalue", T.live.toUpperCase());
+        }
+      } else {
+        text("msg", T.over);
+      }
+    } else {
+      text("msg", !sets ? (failed ? T.error : "") : T.soon);
+    }
+    show("card", main); show("brand", main); show("timer", main); show("msg", !main);
+    var n = $("name"); n.style.fontSize = ""; var size = 104;
+    while (n.scrollWidth > 640 && size > 50) { size -= 4; n.style.fontSize = size + "px"; }
+  }
+  load(); setInterval(load, 60000); setInterval(render, 1000);
+})();
+</script>
+</body>
+</html>
