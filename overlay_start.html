@@ -19,37 +19,39 @@ html, body { width: 100vw; height: 100vh; overflow: hidden; background: transpar
   font-family: "Saira", "Bahnschrift", "Segoe UI", sans-serif; color: var(--text);
   -webkit-font-smoothing: antialiased;
 }
-#stage.bg {
-  background-color: #070806;
-  background-image:
-    linear-gradient(rgba(232, 145, 58, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(232, 145, 58, 0.07) 1px, transparent 1px),
-    linear-gradient(rgba(232, 145, 58, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(232, 145, 58, 0.035) 1px, transparent 1px);
-  background-size: 160px 160px, 160px 160px, 40px 40px, 40px 40px;
+#stage.bg { background: #070806; }
+#grid { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: none; }
+#vignette { position: absolute; inset: 0; display: none; background: radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.75) 100%); }
+#stage.bg #grid, #stage.bg #vignette { display: block; }
+.box { position: absolute; background: var(--panel); border: 3px solid var(--accent); animation: pulse 3.2s ease-in-out infinite; }
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 16px rgba(232, 145, 58, 0.4), 0 0 46px rgba(232, 145, 58, 0.15), inset 0 0 26px rgba(232, 145, 58, 0.08); }
+  50% { box-shadow: 0 0 26px rgba(232, 145, 58, 0.75), 0 0 90px rgba(232, 145, 58, 0.3), inset 0 0 40px rgba(232, 145, 58, 0.16); }
 }
-.box { position: absolute; background: var(--panel); border: 3px solid var(--accent); box-shadow: 0 0 18px rgba(232, 145, 58, 0.35); }
-.box::before, .box::after { content: ""; position: absolute; width: 70px; height: 70px; border-color: #fff; border-style: solid; }
+.box::before, .box::after { content: ""; position: absolute; width: 70px; height: 70px; border-color: #fff; border-style: solid; filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.7)); }
 .box::before { top: -16px; right: -16px; border-width: 8px 8px 0 0; }
 .box::after { bottom: -16px; left: -16px; border-width: 0 0 8px 8px; }
 #card { left: 250px; top: 160px; width: 760px; height: 760px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px; text-align: center; }
 #logo { max-width: 300px; max-height: 260px; margin-bottom: 40px; }
-#name { font-size: 104px; font-weight: 700; line-height: 1.02; letter-spacing: 1px; }
+#name { font-size: 104px; font-weight: 700; line-height: 1.02; letter-spacing: 1px; text-shadow: 0 0 24px rgba(244, 239, 226, 0.35); }
 #with { font-size: 30px; font-weight: 600; margin: 18px 0 4px; color: var(--dim); }
 #genre { font-size: 64px; font-weight: 600; line-height: 1.08; }
 #brand { position: absolute; left: 1180px; top: 300px; width: 560px; text-align: center; }
-#brand .world { font-size: 72px; font-weight: 700; letter-spacing: 6px; line-height: 1; text-transform: uppercase; }
+#brand .world { font-size: 72px; font-weight: 700; letter-spacing: 6px; line-height: 1; text-transform: uppercase; text-shadow: 0 0 22px rgba(244, 239, 226, 0.3); }
+#brand .day { text-shadow: 0 0 14px rgba(232, 145, 58, 0.8); }
 #brand .day { margin-top: 14px; font-size: 30px; color: var(--accent); letter-spacing: 3px; text-transform: uppercase; }
 #timer { left: 1210px; top: 540px; width: 500px; height: 170px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 #timer::before, #timer::after { width: 56px; height: 56px; }
 #tlabel { font-size: 34px; font-weight: 600; }
-#tvalue { font-family: "Saira Condensed", "Bahnschrift", sans-serif; font-size: 92px; font-weight: 600; letter-spacing: 8px; line-height: 1; font-variant-numeric: tabular-nums; }
+#tvalue { font-family: "Saira Condensed", "Bahnschrift", sans-serif; font-size: 92px; font-weight: 600; letter-spacing: 8px; line-height: 1; font-variant-numeric: tabular-nums; text-shadow: 0 0 20px rgba(232, 145, 58, 0.55); }
 #msg { position: absolute; left: 0; right: 0; top: 480px; text-align: center; font-size: 64px; font-weight: 700; }
 .hidden { display: none !important; }
 </style>
 </head>
 <body>
 <div id="stage">
+  <canvas id="grid" width="1920" height="1080"></canvas>
+  <div id="vignette"></div>
   <div id="card" class="box hidden">
     <img id="logo" class="hidden" alt="">
     <div id="name"></div>
@@ -143,6 +145,33 @@ html, body { width: 100vw; height: 100vh; overflow: hidden; background: transpar
     var n = $("name"); n.style.fontSize = ""; var size = 104;
     while (n.scrollWidth > 640 && size > 50) { size -= 4; n.style.fontSize = size + "px"; }
   }
+  var cv = $("grid"), cx = cv.getContext("2d"), C = 40, COLS = 48, ROWS = 27, cells = [];
+  var lines = document.createElement("canvas"); lines.width = 1920; lines.height = 1080;
+  var lx = lines.getContext("2d");
+  for (var gx = 0; gx <= COLS; gx++) { lx.fillStyle = gx % 4 === 0 ? "rgba(232,145,58,0.16)" : "rgba(232,145,58,0.06)"; lx.fillRect(gx * C, 0, 1, 1080); }
+  for (var gy = 0; gy <= ROWS; gy++) { lx.fillStyle = gy % 4 === 0 ? "rgba(232,145,58,0.16)" : "rgba(232,145,58,0.06)"; lx.fillRect(0, gy * C, 1920, 1); }
+  function spawn(ts) { cells.push({ x: Math.floor(Math.random() * COLS), y: Math.floor(Math.random() * ROWS), t0: ts, d: 1800 + Math.random() * 2600, a: 0.16 + Math.random() * 0.36 }); }
+  function frame(ts) {
+    if (stage.classList.contains("bg")) {
+      cx.clearRect(0, 0, 1920, 1080);
+      while (cells.length < 44) spawn(ts - Math.random() * 1500);
+      cells = cells.filter(function (c) { return ts - c.t0 < c.d; });
+      cells.forEach(function (c) {
+        var k = Math.sin(Math.PI * (ts - c.t0) / c.d);
+        cx.fillStyle = "rgba(232,145,58," + (c.a * k).toFixed(3) + ")";
+        cx.fillRect(c.x * C + 1, c.y * C + 1, C - 1, C - 1);
+      });
+      cx.drawImage(lines, 0, 0);
+      var sx = (ts / 9000 % 1) * 2600 - 340;
+      var g = cx.createLinearGradient(sx - 260, 0, sx + 260, 0);
+      g.addColorStop(0, "rgba(232,145,58,0)"); g.addColorStop(0.5, "rgba(232,145,58,0.07)"); g.addColorStop(1, "rgba(232,145,58,0)");
+      cx.fillStyle = g; cx.fillRect(sx - 260, 0, 520, 1080);
+      cx.save(); cx.globalCompositeOperation = "lighter"; cx.globalAlpha = 0.9;
+      cx.beginPath(); cx.rect(sx - 160, 0, 320, 1080); cx.clip(); cx.drawImage(lines, 0, 0); cx.restore();
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
   load(); setInterval(load, 60000); setInterval(render, 1000);
 })();
 </script>

@@ -11,15 +11,16 @@
 html, body { width: 100vw; height: 100vh; overflow: hidden; background: transparent; }
 #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; font-family: "Saira", "Bahnschrift", "Segoe UI", sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; }
 #box { position: absolute; right: 56px; bottom: 56px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; transition: opacity 0.6s; }
-.tag { position: relative; background: var(--panel); padding: 8px 20px 9px; font-weight: 600; white-space: nowrap; }
-.tag::before, .tag::after { content: ""; position: absolute; width: 22px; height: 22px; border-color: #fff; border-style: solid; }
+.tag { position: relative; background: var(--panel); padding: 8px 20px 9px; font-weight: 600; white-space: nowrap; border-left: 3px solid var(--accent); box-shadow: 0 0 14px rgba(232, 145, 58, 0.35), 0 0 34px rgba(232, 145, 58, 0.12); }
+.tag::before, .tag::after { content: ""; position: absolute; width: 22px; height: 22px; border-color: #fff; border-style: solid; filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.7)); }
 .tag::before { top: -7px; right: -7px; border-width: 4px 4px 0 0; }
 .tag::after { bottom: -7px; left: -7px; border-width: 0 0 4px 4px; }
 #logoTag { padding: 10px; }
 #logo { display: block; width: 64px; height: 64px; object-fit: contain; }
-#name { font-size: 34px; }
+#name { font-size: 34px; text-shadow: 0 0 14px rgba(244, 239, 226, 0.35); }
 #genre { font-size: 26px; }
 #label { font-size: 17px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); padding: 4px 14px 5px; }
+#label { border-left: none; box-shadow: none; }
 #label::before, #label::after { display: none; }
 .hidden { display: none !important; }
 #box.off { opacity: 0; }
